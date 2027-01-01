@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz de mes fautes</title>
+<meta name="claude:search" content="Quiz de français à choix multiples, niveau B1 vers B2. Huit catégories de fautes : genre des noms, y et en, imparfait, conditionnel, négation, être ou avoir, il ou elle, tu ou vous. Chaque réponse donne la correction, la règle et deux exemples ; chaque question réussie allume une étoile jaune de zellige sur fond bleu. French grammar quiz app.">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2a36d9;--deep:#1e27a8;--off:#5762f2;--ink:#fff;--soft:#dfe2ff;--sun:#ffd02e;--on:#10133f;--paper:#fff;--ok:#0b6b3a;--no:#b3261e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171d7c;--deep:#10145a;--off:#3b45bd;--paper:#f4f4ff}}
+:root[data-theme=dark]{--bg:#171d7c;--deep:#10145a;--off:#3b45bd;--paper:#f4f4ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip;color-scheme:light}
+main{max-width:760px;margin:auto;padding:24px 16px 40px}
+h1{font-size:clamp(34px,9vw,48px);line-height:1.05;margin:0;letter-spacing:-.02em}h2{font-size:19px;line-height:1.25;margin:0}p{margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:48px;text-align:left}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.big{display:block;width:100%;background:var(--sun);color:var(--on);font-weight:700;font-size:18px;text-align:center;border-radius:14px;padding:14px}
+.alt{background:var(--deep);color:var(--ink)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+#home header{display:flex;align-items:center;gap:18px;margin-bottom:20px}#home header p{color:var(--soft);margin-top:8px}
+#count{flex:none;width:108px;height:108px;display:grid;place-content:center;text-align:center;background:var(--sun);color:var(--on);font-weight:700;font-size:30px;line-height:1}#count small{display:block;font-size:13px;font-weight:500;margin-top:4px}
+.star,#count{clip-path:polygon(50% 0,64.6% 14.6%,85.4% 14.6%,85.4% 35.4%,100% 50%,85.4% 64.6%,85.4% 85.4%,64.6% 85.4%,50% 100%,35.4% 85.4%,14.6% 85.4%,14.6% 64.6%,0 50%,14.6% 35.4%,14.6% 14.6%,35.4% 14.6%)}
+#acts{display:grid;gap:10px;margin-bottom:22px}
+#cats{display:grid;gap:10px}#cats button{display:block;width:100%;background:var(--deep);border-radius:14px;padding:14px 16px}#cats button:hover{outline:2px solid var(--off)}
+#cats p{color:var(--soft);font-size:14px;margin:2px 0 10px}.stars{display:flex;gap:3px;max-width:460px}.star{flex:1;max-width:30px;aspect-ratio:1;background:var(--off)}.star.on{background:var(--sun)}
+#reset{display:block;margin:20px auto 0;color:var(--soft);text-decoration:underline;font-size:14px;padding:0 12px}
+</style>
+<section id="home">
+<header><div><h1>Quiz de mes fautes</h1><p>Chaque question réussie allume une étoile.</p></div><div id="count"></div></header>
+<div id="acts"><button class="big" id="mix">Quiz mélangé, 10 questions</button><button class="big alt" id="redo" hidden></button></div>
+<div id="cats"></div><button id="reset">Effacer mes résultats</button>
+</section>
+<style>
+#top{display:flex;align-items:center;gap:12px;margin:-8px 0 22px}#quit{flex:none;width:48px;font-size:28px;line-height:1;text-align:center;background:var(--deep);border-radius:50%;padding:0}
+#bar{flex:1;height:12px;border-radius:6px;background:var(--deep);overflow:hidden}#bar i{display:block;height:100%;background:var(--sun);border-radius:6px;transition:width .25s}#num{flex:none;font-weight:500}
+#tag{color:var(--soft);margin-bottom:8px}#q{font-size:clamp(23px,6vw,30px);line-height:1.3;font-weight:700;margin-bottom:22px;outline:0}
+#q u{display:inline-block;width:2.6em;height:.95em;text-decoration:none;border-bottom:4px solid var(--sun);vertical-align:baseline}
+#opts{display:grid;gap:10px}#opts button{background:var(--paper);color:var(--on);border-radius:14px;padding:14px 16px;font-size:18px;font-weight:500;min-height:58px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#opts button:disabled{cursor:default;opacity:.6}#opts .good,#opts .bad{opacity:1!important}#opts .good{background:#c9f2d8;color:#06381e}#opts .bad{background:#ffd8d4;color:#6b120c}#opts span{flex:none;font-size:14px;font-weight:700}
+#fb{background:var(--paper);color:var(--on);border-radius:14px;padding:18px 16px;margin-top:16px}#fb h2{margin-bottom:10px}#fb dl{margin:0;display:grid;gap:10px}#fb dt{font-size:14px;color:#50547f}#fb dd{margin:0}
+.ko{color:var(--no)}.ok{color:var(--ok);font-weight:700}#fb .rule{border:1.5px solid #9a9ed0;border-radius:10px;padding:10px 12px}
+#say{margin-top:12px;border:1.5px solid var(--on);border-radius:12px;padding:0 16px;font-weight:500}
+#foot{position:sticky;bottom:0;padding:14px 0 max(12px,env(safe-area-inset-bottom,0px));background:var(--bg);margin-top:4px}
+</style>
+<section id="quiz" hidden>
+<div id="top"><button id="quit" aria-label="Quitter le quiz">×</button><div id="bar"><i></i></div><div id="num"></div></div>
+<p id="tag"></p><div id="q" tabindex="-1"></div><div id="opts"></div>
+<div id="fb" aria-live="polite" hidden></div><div id="foot" hidden><button class="big" id="next">Continuer</button></div>
+</section>
+<style>
+#end h1{margin-bottom:8px}#end>p{color:var(--soft);margin-bottom:20px}#miss{display:grid;gap:10px;margin:0 0 20px;padding:0;list-style:none}#miss li{background:var(--paper);color:var(--on);border-radius:14px;padding:12px 16px}#miss small{display:block;font-size:14px;color:#50547f}#end .big{margin-top:10px}
+</style>
+<section id="end" hidden><h1 id="score" tabindex="-1" style="outline:0"></h1><p id="msg"></p><ul id="miss"></ul><button class="big" id="again"></button><button class="big alt" id="back">Retour aux catégories</button></section>
+</main>
+<script>{
+// Règles : [règle, exemple 1, exemple 2]
+const R={
+nom:["Chaque nom est masculin ou féminin. Apprends-le avec « un » ou « une » et un adjectif.","C'est une belle atmosphère.","C'est un grand quartier."],
+adj:["L'adjectif suit le nom : un nom masculin veut un adjectif masculin.","Le gâteau était bon.","La pizza était bonne."],
+cet:["« Ce » devient « cet » devant un nom masculin qui commence par une voyelle ou un h muet. Au féminin, c'est « cette ».","Cet hôtel est calme.","Cette affiche est belle."],
+part:["Pour une quantité non précise : « du » au masculin, « de la » au féminin.","Je mange de la pizza.","Je bois du café."],
+pron:["« Il » remplace un nom masculin, « elle » un nom féminin. Au pluriel : « ils » et « elles ».","La moto ? Elle est rapide.","Le tableau ? Il est grand."],
+y:["« Y » remplace un lieu, ou « à » + une chose. Il se place juste avant le verbe.","Rome ? J'y vais.","Ton projet ? J'y pense."],
+en:["« En » remplace « du, de la, des, de » + un nom. Il se place juste avant le verbe.","Du café ? J'en veux.","Mon travail ? J'en parle."],
+nb:["Avec un nombre, on garde « en » et le nombre, mais on ne répète pas le nom.","Des œufs ? J'en ai mangé deux.","Des frères ? J'en ai trois."],
+ord:["Deux pronoms ensemble : « lui » vient avant « en », mais « le, la, les » viennent avant « lui ».","Je lui en donne deux.","Je le lui donne."],
+dec:["Dans une histoire au passé, le décor et l'ambiance se mettent à l'imparfait.","Il y avait du monde.","C'était calme et il faisait beau."],
+hab:["Une habitude dans le passé se met à l'imparfait.","Le dimanche, on mangeait ensemble.","Avant, je me levais tôt."],
+act:["L'action qui arrive d'un coup se met au passé composé. Ce qui était déjà en cours se met à l'imparfait.","Je dormais quand tu as appelé.","On marchait quand il a commencé à pleuvoir."],
+ait:["« -ait » raconte le passé (on pêchait). « -rait » imagine (on pêcherait).","Avant, on pêchait souvent.","Si on avait un bateau, on pêcherait."],
+suj:["Un seul sujet suffit. On ne répète pas « il » ou « elle » après le nom.","Mon frère habite à Casablanca.","L'examen était difficile."],
+si:["Pour imaginer : si + imparfait, puis conditionnel. Jamais de « -rais » juste après « si ».","Si j'avais le temps, je dessinerais.","Si on habitait à Rome, on irait au Colisée."],
+fut:["Pour un vrai projet, on utilise le futur : « on ira ». Pour imaginer, le conditionnel : « on irait ».","Si elle réussit, on ira au restaurant.","Demain, on ira à la plage."],
+pol:["Le conditionnel rend une demande plus polie, et il sert à donner un conseil.","Je voudrais un café, s'il vous plaît.","À ta place, je l'appellerais."],
+ne:["« Ne » ou « n' » se place juste après le sujet. À l'oral familier, on peut l'oublier. Au travail, garde-le.","Il ne faut pas attendre.","Ce n'est pas grave."],
+de:["Après « pas » ou « jamais », « un, une, du, de la, des » deviennent « de » ou « d' ».","Je n'ai pas de voiture.","On ne mange jamais de sucre."],
+inf:["Devant un infinitif, « ne » et « pas » restent ensemble.","Je préfère ne pas sortir.","Il m'a dit de ne pas attendre."],
+rep:["Pour dire la même chose après une phrase négative : « moi non plus ». Pour dire oui à une question négative : « si ».","Je n'ai pas faim. Moi non plus.","Tu ne viens pas ? Si, j'arrive !"],
+et:["Aller, venir, partir, sortir, rentrer, rester, naître : au passé composé avec « être ».","On est restés à la maison.","Elle est rentrée tard."],
+av:["La plupart des verbes se conjuguent avec « avoir » : dormir, manger, acheter, changer.","J'ai bien dormi.","On a acheté un tableau."],
+se:["Un verbe avec « se » se conjugue toujours avec « être » : je me suis, on s'est.","Je me suis réveillé tôt.","On s'est rencontrés à une fête."],
+lui:["Parler à, donner à, dire à : « lui » pour un homme ou une femme. Voir, aimer, connaître : « le, la, l' ».","Ma femme ? Je lui parle.","Ma femme ? Je l'aime."],
+moi:["Après « avec, pour, chez, sans » : moi, toi, lui, elle.","Je sors avec elle.","C'est un cadeau pour lui."],
+que:["« Que » remplace déjà le nom : on n'ajoute pas « le, la, l' ».","C'est le film que j'ai vu.","C'est la table que j'ai achetée."],
+vous:["Avec un client, garde « vous » partout : vous, votre, vos. Pas de « tu », « te », « ton ».","Je vous envoie le logo.","Votre affiche est prête."],
+tu:["Avec un ami, on dit « tu », et le verbe suit : tu peux, tu veux.","Tu peux venir ?","Tu veux un café ?"]};
+// Questions : [phrase, [bonne réponse, autres réponses], règle]
+const C=[
+{k:"genre",n:"Le genre des noms",d:"Un ou une, bon ou bonne",q:[
+["Le gâteau était ___.",["bon","bonne"],"adj"],["C'était ___ belle atmosphère.",["une","un"],"nom"],["___ rocade était bloquée.",["La","Le"],"nom"],["On a mangé ___ pizza.",["de la","du"],"part"],["On a visité ___ Colisée.",["le","la"],"nom"],["___ mosquée est très grande.",["La","Le"],"nom"],["___ réussite me rend heureux.",["Cette","Ce","Cet"],"cet"],["Il habite ___ deuxième étage.",["au","à la"],"nom"],["J'ai acheté ___ cartable.",["un nouveau","une nouvelle"],"nom"],["C'est un ___ quartier.",["beau","belle"],"adj"],["___ examen était difficile.",["Cet","Ce","Cette"],"cet"],["Je prépare ___ affiche pour un client.",["une","un"],"nom"],["La moto ? ___ est en panne.",["Elle","Il"],"pron"],["Les sushis ? ___ étaient très bons.",["Ils","Elles"],"pron"]]},
+{k:"yen",n:"Y et en",d:"J'y vais, j'en veux deux",q:[
+["Tu vas à Rome ? Oui, ___ cet été.",["j'y vais","j'en vais","je vais y"],"y"],["Tu veux du gâteau ? Oui, ___.",["j'en veux","j'y veux","je veux en"],"en"],["Des œufs ? J'en ai mangé ___.",["deux","deux œufs"],"nb"],["La plage ? On ___ demain.",["y ira","en ira","ira y"],"y"],["Tu as des frères ? Oui, ___ deux.",["j'en ai","j'ai","j'y ai"],"nb"],["New York ? Je n'___ suis jamais allé.",["y","en"],"y"],["Tu offres des fleurs à ta femme ? Oui, je ___ offre souvent.",["lui en","en lui","lui y"],"ord"],["Tu parles de ton projet ? Oui, ___ parle souvent.",["j'en","j'y","je le"],"en"],["Tu penses à tes vacances ? Oui, ___ pense.",["j'y","j'en","je les"],"y"],["Tu as fait du sport ? Non, je ___.",["n'en ai pas fait","n'y ai pas fait","n'ai pas en fait"],"en"],["Tu as besoin de ce cahier ? Oui, j'___ ai besoin.",["en","y"],"en"],["Tu donnes ce livre à ton ami ? Oui, je ___ donne.",["le lui","lui le","lui en"],"ord"],["Il reste des places ? Oui, il ___ encore.",["y en a","en y a","y a"],"en"],["Tu viens au marché ? Non, ___ suis déjà allé.",["j'y","j'en","je"],"y"]]},
+{k:"imp",n:"L'imparfait",d:"C'était, il y avait, on préparait",q:[
+["Quand on est arrivés à la plage, il ___ beau.",["faisait","fait","ferait"],"dec"],["Hier, au marché, il y ___ du monde.",["avait","a","aurait"],"dec"],["Quand j'étais petit, on ___ le repas ensemble.",["préparait","prépare","préparerait"],"hab"],["L'examen ___ difficile, mais j'ai réussi.",["était","il était","est"],"suj"],["Au Maroc, quand j'étais enfant, je me ___ tôt.",["réveillais","réveille","réveillerais"],"hab"],["Pendant qu'il conduisait, elle m'___.",["aidait","aide","aiderait"],"dec"],["On regardait la télé quand le téléphone ___.",["a sonné","sonnait","sonne"],"act"],["Avant, je ne ___ pas nager.",["savais","sais","saurais"],"hab"],["On marchait quand, tout à coup, il ___ à pleuvoir.",["a commencé","commençait","commence"],"act"],["Quand j'étais enfant, j'___ souvent à la pêche avec mon père.",["allais","irais","ai allé"],"hab"],["La vue ___ magnifique, alors on a pris une photo.",["était","est","serait"],"dec"],["Quelle phrase raconte un souvenir ?",["C'était calme et il y avait du vent.","C'est calme et il y a du vent.","Ce serait calme et il y aurait du vent."],"dec"],["À cette époque, chaque été, on ___ du poisson.",["pêchait","pêcherait","pêche"],"ait"],["Ma mère ___ fatiguée ce jour-là, alors elle est restée à la maison.",["était","est","serait"],"dec"]]},
+{k:"cond",n:"Le conditionnel",d:"Si j'avais, je ferais",q:[
+["Si j'habitais à Rome, j'___ au Colisée.",["irais","irai","allais"],"si"],["Si je ___ au loto, je voyagerais.",["gagnais","gagnerais","gagne"],"si"],["Si on avait plus de temps, on ___ plus souvent.",["sortirait","sortira","sortait"],"si"],["___ un café, s'il vous plaît.",["Je voudrais","Je voudrai","Je veut"],"pol"],["Si elle réussit son examen, on ___ au restaurant.",["ira","irait","allait"],"fut"],["À ta place, j'___ le client.",["appellerais","appellerai","appelais"],"pol"],["Si j'___ le choix, je prendrais la moto.",["avais","aurais","ai"],"si"],["Demain, c'est sûr, on ___ à la plage.",["ira","irait","allait"],"fut"],["Si on pouvait partir ensemble, ce ___ génial.",["serait","sera","était"],"si"],["___-vous m'envoyer vos photos, s'il vous plaît ?",["Pourriez","Pourrais","Pouvoir"],"pol"],["Si tu venais, je te ___ la ville.",["montrerais","montrerai","montrais"],"si"],["Quelle phrase est juste ?",["Si j'étais riche, j'achèterais une maison.","Si je serais riche, j'achèterais une maison.","Si j'étais riche, j'achèterai une maison."],"si"],["Quand j'___ le temps, je t'appellerai.",["aurai","aurais","avais"],"fut"],["Si j'étais toi, je lui ___ la vérité.",["dirais","dirai","disais"],"si"]]},
+{k:"neg",n:"La négation",d:"Ne… pas, pas de, moi non plus",q:[
+["Au travail : « Il ___ oublier le rendez-vous. »",["ne faut pas","faut pas","ne pas faut"],"ne"],["Des frères ? Elle ___.",["n'en a pas","en a pas","n'a pas en"],"ne"],["Ce ___ grave.",["n'est pas","est pas","ne pas est"],"ne"],["Je n'ai pas ___ voiture.",["de","une","la"],"de"],["On ne mange jamais ___ sucre.",["de","du","un"],"de"],["Même sans GPS, je ___ perdu.",["ne me suis jamais","n'ai jamais","me suis jamais"],"se"],["Il ___ rien dans le frigo.",["n'y a","y a","n'a y"],"ne"],["Je ___ encore mangé.",["n'ai pas","ai pas","ne pas ai"],"ne"],["« Je n'aime pas le café. — Moi ___. »",["non plus","aussi","pas aussi"],"rep"],["« Tu n'aimes pas la boxe ? — ___, j'adore ça ! »",["Si","Oui","Non"],"rep"],["On ___ allés à Paris cette année.",["n'est pas","est pas","n'a pas"],"ne"],["Il n'y a pas ___ film ce soir.",["de","un","du"],"de"],["Ils ___ souvent.",["ne se disputent pas","se ne disputent pas","se disputent ne pas"],"ne"],["Je lui ai dit de ___.",["ne pas venir","ne venir pas","pas ne venir"],"inf"]]},
+{k:"etre",n:"Être ou avoir",d:"On est allés, j'ai dormi",q:[
+["Hier, on ___ allés à la plage.",["est","a"],"et"],["Ma femme ___ rentrée tard.",["est","a"],"et"],["___ resté à la maison.",["Je suis","J'ai"],"et"],["___ bien dormi cette nuit.",["J'ai","Je suis"],"av"],["On ___ partis à huit heures.",["est","a"],"et"],["___ acheté un grand gâteau.",["J'ai","Je suis"],"av"],["Mes parents ___ venus dimanche.",["sont","ont"],"et"],["On ___ mangé des sushis.",["a","est"],"av"],["Elle ___ sortie avec ses amies.",["est","a"],"et"],["On ___ rencontrés à une fête.",["s'est","a","s'a"],"se"],["___ réveillé à sept heures.",["Je me suis","J'ai","Je m'ai"],"se"],["On ___ revenus du marché avec du poisson.",["est","a"],"et"],["Ma ville ___ beaucoup changé.",["a","est"],"av"],["On ___ traversé le pont à pied.",["a","est"],"av"]]},
+{k:"elle",n:"Il ou elle",d:"Elle, lui, et un seul sujet",q:[
+["Ma femme est fatiguée : ___ travaille beaucoup.",["elle","il"],"pron"],["Mon beau-frère ___ à Paris.",["habite","il habite","elle habite"],"suj"],["Ma mère ? ___ prépare un tajine.",["Elle","Il"],"pron"],["Ma femme ? Je ___ parle en français.",["lui","la","elle"],"lui"],["Ma belle-sœur ? Je ___ vue ce matin.",["l'ai","lui ai","ai la"],"lui"],["Mon coach ___ très fort.",["est","il est","elle est"],"suj"],["La connexion ___ coupée.",["a été","il a été","elle a été"],"suj"],["C'est le livre ___ hier.",["que j'ai lu","que je l'ai lu","qui j'ai lu"],"que"],["Ma belle-mère est très ___.",["gentille","gentil"],"adj2"],["Mes sœurs ? ___ sont venues dimanche.",["Elles","Ils"],"pron"],["Mon père est patient : ___ m'a appris à pêcher.",["il","elle"],"pron"],["Ma femme aime cuisiner. Avec ___, c'est plus amusant.",["elle","lui","il"],"moi"]]},
+{k:"vous",n:"Tu ou vous",d:"Parler à un client sans « tu »",q:[
+["À un client : « Bonjour, comment puis-je ___ aider ? »",["vous","t'","toi"],"vous"],["À un client : « Est-ce que vous avez déjà ___ logo ? »",["votre","ton","vos"],"vous"],["À un client : « Je ___ envoie la maquette demain. »",["vous","t'","toi"],"vous"],["À un client : « Quelles couleurs ___ ? »",["préférez-vous","préfères-tu","vous préférer"],"vous"],["À un client : « J'ai bien reçu ___ photos. »",["vos","tes","votre"],"vous"],["À un client : « Asseyez-___, je vous en prie. »",["vous","toi"],"vous"],["À un client : « Je ___ rappelle cet après-midi. »",["vous","te"],"vous"],["À un client : « Si ___, je peux changer la couleur. »",["vous voulez","tu veux","vous veux"],"vous"],["À un client : « Un instant, s'il ___ plaît. »",["vous","te"],"vous"],["À un ami : « Salut, tu ___ venir ce soir ? »",["peux","pouvez","peut"],"tu"],["À un client : « Vous ___ une affiche ou un logo ? »",["voulez","veux","veulent"],"vous"],["À un client : « Merci pour ___ confiance. »",["votre","ta","vos"],"vous"]]}];
+R.adj2=["L'adjectif suit la personne : pour une femme, il se met au féminin.","Ma mère est gentille.","Ma femme est contente."];
+const $=i=>document.getElementById(i),KEY="quiz-fautes-1",Q={},ALL=[];
+for(const c of C)c.q.forEach((q,i)=>{const id=c.k+i;Q[id]={id,c,t:q[0],o:q[1],r:R[q[2]]};ALL.push(id)});
+let done={},S=null,sure=false;
+try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const nb=s=>s.replace(/« /g,"«\u00a0").replace(/ ([»?!:;])/g,"\u00a0$1");
+const full=q=>nb(q.t.includes("___")?q.t.replace("___",q.o[0]):q.o[0]);
+const show=v=>{for(const x of["home","quiz","end"])$(x).hidden=x!==v;scrollTo(0,0)};
+const wrong=()=>ALL.filter(i=>done[i]===0);
+function home(){S=null;sure=false;
+ const n=ALL.filter(i=>done[i]===1).length,w=wrong().length;
+ $("count").innerHTML=`${n}<small>sur ${ALL.length}</small>`;
+ $("redo").hidden=!w;$("redo").textContent=w>1?`Revoir mes ${w} erreurs`:"Revoir mon erreur";
+ $("cats").innerHTML=C.map(c=>{const k=c.q.filter((_,i)=>done[c.k+i]===1).length;return`<button data-k="${c.k}"><h2>${c.n}</h2><p>${nb(c.d)}. ${k} sur ${c.q.length}</p><div class="stars" aria-hidden="true">${c.q.map((_,i)=>`<span class="star${done[c.k+i]===1?" on":""}"></span>`).join("")}</div></button>`}).join("");
+ $("reset").hidden=!Object.keys(done).length;$("reset").textContent="Effacer mes résultats";show("home")}
+// D'abord les erreurs, puis les nouvelles questions, puis les questions réussies
+const pick=ids=>mix(mix(ids).sort((a,b)=>({0:0,1:2}[done[a]]??1)-({0:0,1:2}[done[b]]??1)).slice(0,10));
+function start(ids,from){S={ids,n:ids.length,i:0,good:0,miss:[],from,order:null,ans:null};ask()}
+function ask(){const q=Q[S.ids[S.i]];
+ if(!S.order)S.order=mix(q.o.map((_,i)=>i));
+ show("quiz");const again=S.i>=S.n;
+ $("num").textContent=again?"Bis":`${S.i+1} / ${S.n}`;document.querySelector("#bar i").style.width=100*S.i/S.ids.length+"%";
+ $("tag").textContent=again?"On la refait : "+q.c.n.toLowerCase():q.c.n;
+ $("q").innerHTML=nb(q.t).replace("___",'<u role="img" aria-label="mot à trouver"></u>');
+ $("opts").innerHTML=S.order.map(i=>`<button data-i="${i}">${nb(q.o[i])}</button>`).join("");
+ $("fb").hidden=$("foot").hidden=true;if(S.ans!=null)reveal();else $("q").focus({preventScroll:true})}
+function answer(i){if(S.ans!=null)return;const q=Q[S.ids[S.i]],ok=i===0;S.ans=i;
+ if(S.i<S.n){done[q.id]=ok?1:0;if(ok)S.good++;else{S.miss.push(q.id);S.ids.push(q.id)}}else if(ok)done[q.id]=1;
+ save();reveal();$("next").focus({preventScroll:true});$("fb").scrollIntoView({block:"nearest"})}
+function reveal(){const q=Q[S.ids[S.i]],ok=S.ans===0,f=full(q),mine=nb(q.t.includes("___")?q.t.replace("___",q.o[S.ans]):q.o[S.ans]);
+ for(const b of $("opts").children){b.disabled=true;const i=+b.dataset.i;if(i===0){b.className="good";b.insertAdjacentHTML("beforeend","<span>Juste</span>")}else if(i===S.ans){b.className="bad";b.insertAdjacentHTML("beforeend","<span>Faux</span>")}}
+ $("fb").innerHTML=`<h2>${ok?"Oui, c'est juste !":"Pas encore. Regarde la règle."}</h2><dl>${ok?"":`<div><dt>Ma phrase</dt><dd class="ko">${mine}</dd></div>`}<div><dt>${ok?"La phrase":"Correction"}</dt><dd class="ok">${f}</dd></div><div class="rule"><dt>Règle</dt><dd>${nb(q.r[0])}</dd></div><div><dt>Exemples</dt><dd>${nb(q.r[1])}<br>${nb(q.r[2])}</dd></div></dl>${voice()?'<button id="say">Écouter, puis répéter</button>':""}`;
+ $("fb").hidden=$("foot").hidden=false;if($("say"))$("say").onclick=()=>speak(f)}
+function voice(){try{return speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang))}catch(e){}}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/^À un (client|ami)\s*:/,"").replace(/[«»]/g,""));u.voice=voice();u.lang="fr-FR";u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+voice();
+function next(){try{speechSynthesis.cancel()}catch(e){}S.i++;S.ans=S.order=null;S.i<S.ids.length?ask():end()}
+function end(){S.end=true;const p=S.good/S.n;$("score").textContent=`${S.good} sur ${S.n}`;
+ $("msg").textContent=S.miss.length?"Lis ces phrases à voix haute deux fois. C'est comme ça que le réflexe vient.":"Aucune faute. Passe à une autre catégorie.";
+ $("miss").innerHTML=S.miss.map(i=>`<li><small>${Q[i].c.n}</small>${full(Q[i])}</li>`).join("");
+ $("again").textContent=S.from==="err"?(wrong().length?"Revoir mes erreurs":"Quiz mélangé"):"Encore 10 questions";show("end");$("score").focus({preventScroll:true})}
+const go=k=>k==="err"&&wrong().length?start(pick(wrong()),"err"):start(pick((C.find(c=>c.k===k)||{q:0}).q?ALL.filter(i=>Q[i].c.k===k):ALL),k==="err"?"mix":k);
+$("mix").onclick=()=>go("mix");$("redo").onclick=()=>go("err");$("again").onclick=()=>go(S.from);$("back").onclick=$("quit").onclick=home;$("next").onclick=next;
+$("cats").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.k)};
+$("opts").onclick=e=>{const b=e.target.closest("button");if(b)answer(+b.dataset.i)};
+$("reset").onclick=()=>{if(!sure){sure=true;$("reset").textContent="Tout effacer ? Touche encore pour confirmer";return}done={};save();home()};
+const boot=d=>{try{if(d&&d.S&&d.S.ids.every(i=>Q[i])){S=d.S;S.end?end():ask();return}}catch(e){}home()};
+const h=window.claude?.hot;h?.snapshot?.(()=>({S}));h?.ready?h.ready(boot):boot(h?.data);
+}</script></body></html>
